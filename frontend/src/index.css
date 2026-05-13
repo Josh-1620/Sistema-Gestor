@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* sigue mirando*/
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f1f5f9; 
+}
