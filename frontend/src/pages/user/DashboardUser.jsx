@@ -1,5 +1,10 @@
 // src/pages/user/DashboardUser.jsx
+import { useState } from "react";
+import {userState} from "react"
 export default function DashboardUser() {
+  const[tramiteSeleccionado, setTramiteSeleccionado] =useState(null);
+  const [informacion, setInformacion] = useState("");
+  const [motivo, setMotivo]= useState("");
   return (
     <div class="min-h-screen bg-slate-100 flex">
   <aside class="w-64 bg-slate-900 text-white hidden md:block">
