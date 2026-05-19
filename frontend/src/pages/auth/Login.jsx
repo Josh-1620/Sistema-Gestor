@@ -12,15 +12,26 @@ export default function Login() {
   const navigate = useNavigate();
 
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+  
+  try {
+    const usuarioLogueado = await login(email, password);
     
+  
+    if (usuarioLogueado && usuarioLogueado.role === "admin") {
+      navigate("/admin/dashboard"); 
+    } else {
+      navigate("/dashboard"); 
+    }
     
-    login(email, password);
+   
     
-    
-    navigate("/dashboard");
-  };
+  } catch (error) {
+    console.error("Error en el componente Login:", error);
+  }
+
+};
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-200 p-4">
@@ -33,7 +44,7 @@ export default function Login() {
           <p className="text-slate-500 mt-2">Ingresa tus credenciales para acceder</p>
         </div>
 
-        {/* 4. Conectamos el evento onSubmit */}
+        
         <form className="space-y-5" onSubmit={handleSubmit}>
           <div>
             <label className="block text-sm font-semibold text-slate-700 mb-2">
@@ -43,7 +54,7 @@ export default function Login() {
               type="email"
               required
               value={email}
-              onChange={(e) => setEmail(e.target.value)} // Actualiza el estado al escribir
+              onChange={(e) => setEmail(e.target.value)} 
               className="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all placeholder:text-slate-400"
               placeholder="nombre@ejemplo.com"
             />
@@ -62,7 +73,7 @@ export default function Login() {
               type="password"
               required
               value={password}
-              onChange={(e) => setPassword(e.target.value)} // Actualiza el estado al escribir
+              onChange={(e) => setPassword(e.target.value)} 
               className="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all placeholder:text-slate-400"
               placeholder="••••••••"
             />
